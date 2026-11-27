@@ -61,16 +61,25 @@
 
   // ===== Текст «Обо мне» загорается по словам при прокрутке =====
   const lit = $$('.lit');
+  // ключевые слова получают «маркер», а только что прочитанные — огненное свечение
+  const KEY = /^(KIME|Flutter|Flutterda|NestJS|frontend|backend|IT-специалист|IT-mutaxassisman|сайты|saytlar|приложения|ilovalar|интерфейса|serverga)$/i;
   lit.forEach(p => {
-    p.innerHTML = p.textContent.trim().split(/\s+/).map(w => `<span class="lw">${esc(w)}</span>`).join(' ');
+    p.innerHTML = p.textContent.trim().split(/\s+/).map(w => {
+      const bare = w.replace(/[.,:;!?«»()]/g, '');
+      return `<span class="lw${KEY.test(bare) ? ' kw' : ''}">${esc(w)}</span>`;
+    }).join(' ');
   });
   const litWords = lit.map(p => $$('.lw', p));
   const updateLit = () => {
     lit.forEach((p, k) => {
       const r = p.getBoundingClientRect();
       const t = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (r.height + innerHeight * 0.35)));
-      const n = Math.round(t * litWords[k].length);
-      litWords[k].forEach((w, i) => w.classList.toggle('on', i < n));
+      const words = litWords[k];
+      const n = Math.round(t * words.length);
+      words.forEach((w, i) => {
+        w.classList.toggle('on', i < n);
+        w.classList.toggle('hot', i < n && i >= n - 3 && n < words.length);
+      });
     });
   };
 
