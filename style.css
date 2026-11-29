@@ -930,3 +930,13 @@ h1 .grad, .js h1 .grad { filter: none; }
 /* Орбита аватара не налезает на имя в карточке */
 .avatar-wrap { margin-bottom: 48px; margin-top: 18px; }
 @media (max-width: 560px) { .avatar-wrap { margin-bottom: 40px; margin-top: 14px; } }
+
+/* Адаптив: страницу нельзя смахнуть вбок (бегущие строки, «IT», сетка выходят за край) */
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+/* Очень узкие экраны: меню целиком помещается (узбекские слова длиннее) */
+@media (max-width: 360px) {
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 10px 3px; font-size: .74rem; letter-spacing: -.01em; }
+  .nav-links .lang { padding: 4px 6px; font-size: .72rem; }
+}
