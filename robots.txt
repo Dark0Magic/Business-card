@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dark0magic.github.io/sitemap.xml
+Sitemap: https://business-card.studiopandev.workers.dev/sitemap.xml
