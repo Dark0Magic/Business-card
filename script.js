@@ -155,7 +155,7 @@
     }, { passive: true });
   }
 
-  // ===== Фон: живое созвездие частиц, тянется к курсору =====
+  // ===== Фон: живое созвездие частиц =====
   const startParticles = () => {
     if (reduce) return;
     const c = document.createElement('canvas');
@@ -165,7 +165,6 @@
     blobs ? blobs.after(c) : document.body.prepend(c);
     const ctx = c.getContext('2d');
     const cols = ['255,154,107', '255,207,107', '255,111,160'];
-    const m = { x: -9999, y: -9999 };
     let w = 0, h = 0, pts = [], running = true;
     const LINK = 125;
     const resize = () => {
@@ -189,8 +188,6 @@
       ctx.clearRect(0, 0, w, h);
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
-        const dx = m.x - p.x, dy = m.y - p.y, d2 = dx * dx + dy * dy;
-        if (d2 < 200 * 200) { p.vx += dx * 0.00004; p.vy += dy * 0.00004; }
         p.vx *= 0.995; p.vy *= 0.995;
         if (Math.abs(p.vx) < 0.05) p.vx += (Math.random() - 0.5) * 0.04;
         if (Math.abs(p.vy) < 0.05) p.vy += (Math.random() - 0.5) * 0.04;
@@ -205,10 +202,6 @@
             ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
           }
         }
-        if (d2 < 190 * 190) {
-          ctx.strokeStyle = `rgba(${p.c},${(1 - Math.sqrt(d2) / 190) * 0.55})`;
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(m.x, m.y); ctx.stroke();
-        }
         ctx.fillStyle = `rgba(${p.c},.85)`;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
       }
@@ -216,8 +209,6 @@
     };
     resize();
     addEventListener('resize', resize);
-    addEventListener('pointermove', e => { m.x = e.clientX; m.y = e.clientY; }, { passive: true });
-    document.addEventListener('pointerleave', () => { m.x = m.y = -9999; });
     document.addEventListener('visibilitychange', () => {
       running = !document.hidden;
       if (running) requestAnimationFrame(frame);
